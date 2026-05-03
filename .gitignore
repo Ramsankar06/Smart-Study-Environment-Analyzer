@@ -16,7 +16,6 @@ env/
 .env
 
 # Large files
-backend/model.pkl
 backend/environment_training_data.csv
 
 # IDEs

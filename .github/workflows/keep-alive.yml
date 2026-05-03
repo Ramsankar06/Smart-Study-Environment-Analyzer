@@ -1,14 +1,17 @@
-name: Supabase Keep-Alive
+name: Supabase & Render Keep-Alive
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # Runs every 6 hours
-  workflow_dispatch: # Allows you to run it manually for testing
+    - cron: '0 */1 * * *' # Runs every 1 hour (Better for Render to prevent cold starts)
+  workflow_dispatch:
 
 jobs:
   keep_alive:
     runs-on: ubuntu-latest
     steps:
+      - name: Ping Render Backend
+        run: curl -s "${{ secrets.RENDER_URL }}/"
+
       - name: Ping Supabase API
         run: |
           curl -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/environment_data?select=id&limit=1" \
